@@ -1,0 +1,4 @@
+p_loss 0.1: sweeps 91, VI cool 21.07 urban 74.12 stored loss 28.9 m3 | greedy 30.07 | cut 29.9%
+p_loss 0.05: sweeps 89, VI cool 19.74 urban 75.12 stored loss 17.9 m3 | greedy 30.03 | cut 34.3%
+p_loss 0.02: sweeps 89, VI cool 19.33 urban 74.85 stored loss 7.5 m3 | greedy 30.01 | cut 35.6%
+p_loss 0.01: sweeps 89, VI cool 19.22 urban 74.74 stored loss 3.7 m3 | greedy 30.00 | cut 35.9%

@@ -1,0 +1,19 @@
+== reserve levels
+reserve=0: FR cool 27.02% urban 64.70%  greedy 30.07  VI 21.07  FR red vs greedy 10.1%
+   weighted 5c+u m3: {'ATHAR VI': 1507.7, 'Fixed-reserve': 1714.4, 'Greedy': 1826.0, 'Myopic MDP': 1714.4}
+reserve=1: FR cool 28.75% urban 66.51%  greedy 30.07  VI 21.07  FR red vs greedy 4.4%
+   weighted 5c+u m3: {'ATHAR VI': 1507.7, 'Fixed-reserve': 1807.6, 'Greedy': 1826.0, 'Myopic MDP': 1714.4}
+reserve=2: FR cool 34.03% urban 70.16%  greedy 30.07  VI 21.07  FR red vs greedy -13.2%
+   weighted 5c+u m3: {'ATHAR VI': 1507.7, 'Fixed-reserve': 2077.8, 'Greedy': 1826.0, 'Myopic MDP': 1714.4}
+== w_d = 0
+sweeps 96 states differing from nominal VI: 6
+VI(w_d=0) cool 20.43 urban 75.97 red vs greedy 32.1%
+== w_b = 0
+sweeps 93 states differing from nominal VI: 14
+VI(w_b=0) cool 22.66 urban 70.88 red vs greedy 24.6%
+Myopic(w_b=0) cool 27.02 red vs greedy 10.1%
+== hot nights re-solved
+sweeps 98 states differing from nominal VI: 16
+{'ATHAR VI': 29.35, 'Fixed-reserve': 35.25, 'Greedy': 33.73, 'Myopic MDP': 32.97} urban {'ATHAR VI': 83.88, 'Fixed-reserve': 77.39, 'Greedy': 75.12, 'Myopic MDP': 76.36}
+re-solved VI red vs greedy 13.0%  myopic 2.2%
+not re-solved VI 29.99 red 11.1%

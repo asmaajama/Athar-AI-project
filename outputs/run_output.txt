@@ -1,0 +1,145 @@
+
+==============================================================================
+TEST 1  Quality gate: 200 simulated readings, 50 off-spec
+==============================================================================
+ground truth counts: {'Rejected': 50, 'Urban-reuse-only': 52, 'Cooling-eligible': 98}
+agreement with thresholds: 200/200 = 100.0%
+off-spec batches routed to any reuse: 0
+example rule traces:
+  [Rejected] R1: IF any urban limit violated THEN Rejected [turbidity 5.01 NTU > URBAN.turbidity_max 5.0]
+  [Urban-reuse-only] R2: IF all urban limits met AND a cooling limit violated THEN Urban-reuse-only [turbidity 5.00 NTU > COOLING.turbidity_max 2.0]
+  [Cooling-eligible] R3: IF all cooling limits met THEN Cooling-eligible
+PASS
+
+==============================================================================
+STAGE 2  Value iteration on the 108-state MDP
+==============================================================================
+|S| = 108, |A| = 56, feasible (s,a) pairs = 1520, model build 0.036s
+gamma=0.9: sweeps=91, final max|dV|=9.79e-05, epsilon reached=True, 0.054s
+gamma=0  : sweeps=2, final max|dV|=0.00e+00, epsilon reached=True
+policy_table.csv written (108 rows). VI differs from myopic in 47 states; VI withholds urban water it could serve in 33 states
+
+==============================================================================
+TEST 2-3  Allocation benchmark
+==============================================================================
+250 runs per policy (10 patterns x 5 starts x 5 seeds), horizon 48
+gate inside the benchmark: 3810 batches rejected over 250 runs; off-spec routed to reuse = 0; mismatches = 0
+
+Markdown table:
+| Metric | ATHAR VI | Myopic MDP | Greedy | Fixed-reserve |
+|---|---|---|---|---|
+| Unmet cooling (%) | 21.07 ± 5.01 | 27.02 ± 4.88 | 30.07 ± 4.64 | 28.75 ± 5.32 |
+| Unmet urban (%) | 74.12 ± 6.58 | 64.70 ± 7.54 | 60.82 ± 7.75 | 66.51 ± 7.52 |
+| Urban-only water delivered (m3) | 93 ± 19 | 93 ± 19 | 93 ± 19 | 93 ± 19 |
+| Desal. displaced (m3) | 911 ± 62 | 923 ± 70 | 923 ± 70 | 894 ± 74 |
+| Utilization (%) | 88.1 ± 2.2 | 89.3 ± 2.0 | 89.4 ± 2.0 | 86.2 ± 2.0 |
+| Gate rejections | 15.2 ± 3.8 | 15.2 ± 3.8 | 15.2 ± 3.8 | 15.2 ± 3.8 |
+| Storage reliability (%) | 12.1 ± 7.1 | 2.2 ± 2.9 | 2.2 ± 2.9 | 8.8 ± 5.4 |
+| Pumping energy (kWh) | 509 ± 49 | 450 ± 35 | 448 ± 34 | 535 ± 37 |
+| Losses (m3) | 107 ± 24 | 99 ± 21 | 98 ± 21 | 120 ± 19 |
+| Cooling shortage reduction vs. Greedy (%) | 29.9 | 10.1 | -0.0 | 4.4 |
+| Runtime, 250 runs (s) | 0.17 | 0.12 | 0.13 | 0.12 |
+
+LaTeX table body (table_main.tex):
+\begin{tabular}{lcccc}
+\toprule
+Metric & \textbf{ATHAR (VI)} & Myopic MDP & Greedy & Fixed-reserve \\
+\midrule
+Unmet cooling (\%) & 21.07 $\pm$ 5.01 & 27.02 $\pm$ 4.88 & 30.07 $\pm$ 4.64 & 28.75 $\pm$ 5.32 \\
+Unmet urban (\%) & 74.12 $\pm$ 6.58 & 64.70 $\pm$ 7.54 & 60.82 $\pm$ 7.75 & 66.51 $\pm$ 7.52 \\
+Urban-only water delivered (m$^3$) & 93 $\pm$ 19 & 93 $\pm$ 19 & 93 $\pm$ 19 & 93 $\pm$ 19 \\
+Desal. displaced (m$^3$) & 911 $\pm$ 62 & 923 $\pm$ 70 & 923 $\pm$ 70 & 894 $\pm$ 74 \\
+Utilization (\%) & 88.1 $\pm$ 2.2 & 89.3 $\pm$ 2.0 & 89.4 $\pm$ 2.0 & 86.2 $\pm$ 2.0 \\
+Gate rejections & 15.2 $\pm$ 3.8 & 15.2 $\pm$ 3.8 & 15.2 $\pm$ 3.8 & 15.2 $\pm$ 3.8 \\
+Storage reliability (\%) & 12.1 $\pm$ 7.1 & 2.2 $\pm$ 2.9 & 2.2 $\pm$ 2.9 & 8.8 $\pm$ 5.4 \\
+Pumping energy (kWh) & 509 $\pm$ 49 & 450 $\pm$ 35 & 448 $\pm$ 34 & 535 $\pm$ 37 \\
+Losses (m$^3$) & 107 $\pm$ 24 & 99 $\pm$ 21 & 98 $\pm$ 21 & 120 $\pm$ 19 \\
+\midrule
+Reduction vs.\ Greedy (\%) & 29.9 & 10.1 & -0.0 & 4.4 \\
+Runtime, 250 runs (s) & 0.17 & 0.12 & 0.13 & 0.12 \\
+\bottomrule
+\end{tabular}
+
+ATHAR VI cooling-shortage reduction vs Greedy = 29.9% (target >= 15%): MET
+
+==============================================================================
+STATISTICS  95% CIs and paired tests (same 250 runs for every policy)
+==============================================================================
+       policy  unmet_cooling_pct_mean  unmet_cooling_pct_ci95  unmet_cooling_pct_diff_vs_greedy  unmet_cooling_pct_diff_ci95  unmet_cooling_pct_better_runs  unmet_cooling_pct_wilcoxon_p  unmet_urban_pct_mean  unmet_urban_pct_ci95  unmet_urban_pct_diff_vs_greedy  unmet_urban_pct_diff_ci95  unmet_urban_pct_better_runs  unmet_urban_pct_wilcoxon_p  pattern_better  pattern_zero_diffs  pattern_min_diff  pattern_W  pattern_exact_p
+     ATHAR VI                 21.0740                  0.6242                            8.9931                       0.3239                          250.0                           0.0               74.1153                0.8196                        -13.2920                     0.3894                          0.0                         0.0            10.0                 0.0            6.1014        0.0           0.0020
+   Myopic MDP                 27.0206                  0.6081                            3.0465                       0.2606                          236.0                           0.0               64.6955                0.9396                         -3.8722                     0.2982                          0.0                         0.0            10.0                 0.0            0.9167        0.0           0.0020
+       Greedy                 30.0671                  0.5776                               NaN                          NaN                            NaN                           NaN               60.8234                0.9652                             NaN                        NaN                          NaN                         NaN             NaN                 NaN               NaN        NaN              NaN
+Fixed-reserve                 28.7477                  0.6630                            1.3194                       0.3045                          171.0                           0.0               66.5110                0.9366                         -5.6876                     0.3310                          0.0                         0.0             8.0                 0.0           -0.8107        8.0           0.0488
+
+==============================================================================
+TEST 4  Difficult case: longest run of high cooling + low supply, empty tank
+==============================================================================
+  pattern 0: longest run = 1 step(s) ending at t=8; high-cooling steps = 8
+  pattern 1: longest run = 1 step(s) ending at t=4; high-cooling steps = 9
+  pattern 2: longest run = 1 step(s) ending at t=6; high-cooling steps = 11
+  pattern 3: longest run = 1 step(s) ending at t=7; high-cooling steps = 11
+  pattern 4: longest run = 1 step(s) ending at t=0; high-cooling steps = 11
+  pattern 5: longest run = 1 step(s) ending at t=13; high-cooling steps = 9
+  pattern 6: longest run = 2 step(s) ending at t=22; high-cooling steps = 15
+  pattern 7: longest run = 1 step(s) ending at t=2; high-cooling steps = 10
+  pattern 8: longest run = 2 step(s) ending at t=33; high-cooling steps = 14
+  pattern 9: longest run = 1 step(s) ending at t=24; high-cooling steps = 15
+hardest pattern = 6 (run of 2 steps ending t=22), start 0%, seed 0
+step-by-step, t=17..24 (state = c,u,storage,supply,period; action in units):
+  t=17 N | ATHAR  s=(2, 1, 1, 2) a=(2, 0, 1) Bst= 9.0 uc= 4.5 | Myopic s=(2, 1, 0, 2) a=(2, 0, 0) Bst= 0.0 uc= 4.5 | Greedy s=(2, 1, 0, 2) a=(2, 0, 0) Bst= 0.0 uc= 4.5 | Fixed- s=(2, 1, 1, 2) a=(2, 0, 1) Bst= 9.0 uc= 4.5
+  t=18 D | ATHAR  s=(2, 2, 1, 2) a=(2, 0, 1) Bst= 9.0 uc= 0.0 | Myopic s=(2, 2, 0, 2) a=(2, 0, 0) Bst= 0.0 uc= 0.0 | Greedy s=(2, 2, 0, 2) a=(2, 0, 0) Bst= 0.0 uc= 0.0 | Fixed- s=(2, 2, 1, 2) a=(2, 0, 1) Bst= 9.0 uc= 0.0
+  t=19 N | ATHAR  s=(2, 2, 1, 1) a=(2, 0, 0) Bst= 8.0 uc= 6.7 | Myopic s=(2, 2, 0, 1) a=(1, 0, 0) Bst= 0.0 uc=14.7 | Greedy s=(2, 2, 0, 1) a=(1, 0, 0) Bst= 0.0 uc=14.7 | Fixed- s=(2, 2, 1, 1) a=(1, 0, 1) Bst= 8.0 uc=13.5
+  t=20 D | ATHAR  s=(2, 2, 0, 1) a=(1, 0, 0) Bst= 0.0 uc= 7.7 | Myopic s=(2, 2, 0, 1) a=(1, 0, 0) Bst= 0.0 uc= 7.7 | Greedy s=(2, 2, 0, 1) a=(1, 0, 0) Bst= 0.0 uc= 7.7 | Fixed- s=(2, 2, 1, 1) a=(1, 0, 1) Bst= 5.4 uc= 7.7
+  t=21 N | ATHAR  s=(3, 1, 0, 1) a=(1, 0, 0) Bst= 0.0 uc=20.8 | Myopic s=(3, 1, 0, 1) a=(1, 0, 0) Bst= 0.0 uc=20.8 | Greedy s=(3, 1, 0, 1) a=(1, 0, 0) Bst= 0.0 uc=20.8 | Fixed- s=(3, 1, 1, 1) a=(1, 0, 1) Bst= 5.8 uc=18.0
+  t=22 D | ATHAR  s=(3, 2, 0, 1) a=(1, 0, 0) Bst= 0.0 uc=20.2 | Myopic s=(3, 2, 0, 1) a=(1, 0, 0) Bst= 0.0 uc=20.2 | Greedy s=(3, 2, 0, 1) a=(1, 0, 0) Bst= 0.0 uc=20.2 | Fixed- s=(3, 2, 0, 1) a=(0, 0, 1) Bst= 2.7 uc=30.2
+  t=23 N | ATHAR  s=(2, 2, 0, 1) a=(1, 0, 0) Bst= 0.0 uc=12.4 | Myopic s=(2, 2, 0, 1) a=(1, 0, 0) Bst= 0.0 uc=12.4 | Greedy s=(2, 2, 0, 1) a=(1, 0, 0) Bst= 0.0 uc=12.4 | Fixed- s=(2, 2, 1, 1) a=(1, 0, 1) Bst= 8.0 uc=10.7
+  t=24 D | ATHAR  s=(2, 1, 0, 2) a=(2, 0, 0) Bst= 0.0 uc= 0.0 | Myopic s=(2, 1, 0, 2) a=(2, 0, 0) Bst= 0.0 uc= 0.0 | Greedy s=(2, 1, 0, 2) a=(2, 0, 0) Bst= 0.0 uc= 0.0 | Fixed- s=(2, 1, 1, 2) a=(2, 0, 1) Bst= 5.7 uc= 0.0
+whole-run totals on this case:
+  ATHAR VI       unmet cooling  277.1 m3 (26.7%), unmet urban  548.7 m3, unavoidable (no water at all) 234.8 m3
+  Myopic MDP     unmet cooling  331.5 m3 (32.0%), unmet urban  499.6 m3, unavoidable (no water at all) 295.1 m3
+  Greedy         unmet cooling  358.7 m3 (34.6%), unmet urban  471.8 m3, unavoidable (no water at all) 295.1 m3
+  Fixed-reserve  unmet cooling  341.8 m3 (33.0%), unmet urban  507.2 m3, unavoidable (no water at all) 136.5 m3
+
+==============================================================================
+TEST 5  Where ATHAR fails or underperforms
+==============================================================================
+paired runs, unmet cooling VI vs Greedy: better 250, tie 0, worse 0 (of 250)
+mean unmet cooling (%) by starting storage:
+policy     ATHAR VI  Myopic MDP  Greedy  Fixed-reserve  VI_red_vs_greedy_%
+start_pct                                                                 
+0             21.18       27.22   30.20          29.05               29.85
+25            21.28       27.22   30.26          29.02               29.68
+50            21.20       27.15   30.18          29.10               29.74
+75            20.57       26.47   29.39          28.02               30.02
+100           21.14       27.05   30.31          28.54               30.26
+mean unmet cooling (%) by pattern:
+policy   ATHAR VI  Myopic MDP  Greedy  Fixed-reserve  VI_red_vs_greedy_%
+pattern                                                                 
+0           21.30       29.58   30.77          30.53               30.76
+1           22.99       28.28   30.72          30.19               25.15
+2           23.94       29.13   30.05          30.86               20.31
+3           18.64       24.46   26.93          26.41               30.79
+4            9.67       16.30   20.94          17.55               53.84
+5           21.03       27.02   28.58          27.89               26.41
+6           25.02       30.61   32.33          32.70               22.62
+7           18.08       24.94   31.77          26.80               43.09
+8           28.29       34.71   38.83          37.36               27.14
+9           21.78       25.17   29.77          27.19               26.83
+ATHAR VI remaining cooling shortage: 3.0% occurs where demand exceeds supply + a FULL tank (unavoidable for any policy); 5.5% is demand above the top level (3 units), which no action can serve; 80.1% occurs where supply + current tank was physically short
+
+==============================================================================
+TEST 5b  Model-mismatch and discretization sensitivity (policy NOT re-solved)
+==============================================================================
+                                     case  ATHAR VI cool%  Myopic MDP cool%  Greedy cool%  Fixed-reserve cool%  VI urban%  Greedy urban%  VI red. vs Greedy %  Myopic red. vs Greedy %
+              Nominal (model = simulator)           21.07             27.02         30.07                28.75      74.12          60.82                29.91                    10.13
+                 No volume noise (sd = 0)           15.52             20.80         24.31                25.14      73.76          59.11                36.16                    14.43
+        High volume noise (sd = 0.5 unit)           23.53             29.81         33.22                31.52      74.28          60.26                29.16                    10.26
+Higher storage loss (p_loss 0.10 -> 0.30)           23.31             27.31         30.41                35.73      77.12          61.43                23.34                    10.19
+                      Drier supply chains           34.82             39.49         43.61                42.18      82.39          70.44                20.16                     9.45
+                     Wetter supply chains            8.28             13.11         14.52                14.18      57.82          45.01                42.99                     9.71
+          Hot nights (cooling stays high)           29.99             32.97         33.73                35.25      82.05          75.12                11.08                     2.25
+        Urban demand x0.5 (assumed range)           20.64             26.22         26.22                27.67      59.09          48.70                21.29                     0.00
+        Urban demand x1.5 (assumed range)           21.33             27.44         33.34                29.42      81.38          69.04                36.02                    17.69
+figures written: fig_results.png/.pdf, fig_difficult_storage.png/.pdf
+
+Total wall time 14.9s. Outputs in /tmp/v3/outputs

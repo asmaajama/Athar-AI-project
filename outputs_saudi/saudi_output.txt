@@ -1,0 +1,25 @@
+Site: {'greywater_m3_per_day': 44.7, 'share_cooling_urban_rejected_pct': (85.6, 8.7, 5.7), 'residents': 325, 'dc_cooling_m3_per_day': 38.5, 'dc_site_MWh_per_day': 21.4, 'dc_MW': 0.89, 'urban_demand_m3_per_day': 29.6, 'supply_over_demand_pct': 62.0}
+
+=== Nominal (annual): mean levels {'cooling': 1.94, 'urban': 1.5, 'supply': 1.94}; VI 91 sweeps, 0 of 108 states differ from the nominal policy
+VI (season-solved)           cooling  21.07% ±0.62  urban  74.12% ±0.82  expired   0.0 m3 | vs greedy  29.9%, paired diff 8.99 pp [8.67, 9.32], better 250/250, Wilcoxon p=9.3e-43
+VI (nominal, not re-solved)  cooling  21.07% ±0.62  urban  74.12% ±0.82  expired   0.0 m3 | vs greedy  29.9%, paired diff 8.99 pp [8.67, 9.32], better 250/250, Wilcoxon p=9.3e-43
+Myopic (season)              cooling  27.02% ±0.61  urban  64.70% ±0.94  expired   0.0 m3 | vs greedy  10.1%, paired diff 3.05 pp [2.79, 3.31], better 236/250, Wilcoxon p=1.8e-40
+Greedy                       cooling  30.07% ±0.58  urban  60.82% ±0.97  expired   0.0 m3
+Fixed-reserve                cooling  28.75% ±0.66  urban  66.51% ±0.94  expired   0.0 m3 | vs greedy   4.4%, paired diff 1.32 pp [1.01, 1.62], better 171/250, Wilcoxon p=7.3e-13
+VI, no 24 h limit            cooling  21.07% ±0.62  urban  74.12% ±0.82  expired   0.0 m3 | vs greedy  29.9%, paired diff 8.99 pp [8.67, 9.32], better 250/250, Wilcoxon p=9.3e-43
+
+=== Saudi summer (Jun-Aug): mean levels {'cooling': 2.63, 'urban': 1.79, 'supply': 1.94}; VI 102 sweeps, 16 of 108 states differ from the nominal policy
+VI (season-solved)           cooling  31.81% ±0.69  urban  87.16% ±0.38  expired   0.0 m3 | vs greedy  11.7%, paired diff 4.21 pp [3.97, 4.45], better 244/250, Wilcoxon p=8.9e-42
+VI (nominal, not re-solved)  cooling  32.16% ±0.67  urban  86.36% ±0.42  expired   0.0 m3 | vs greedy  10.7%, paired diff 3.86 pp [3.63, 4.08], better 244/250, Wilcoxon p=8.9e-42
+Myopic (season)              cooling  35.20% ±0.59  urban  81.16% ±0.53  expired   0.0 m3 | vs greedy   2.3%, paired diff 0.82 pp [0.71, 0.92], better 164/250, Wilcoxon p=1.2e-28
+Greedy                       cooling  36.02% ±0.61  urban  79.96% ±0.58  expired   0.0 m3
+Fixed-reserve                cooling  37.45% ±0.62  urban  82.04% ±0.52  expired   0.0 m3 | vs greedy  -4.0%, paired diff -1.43 pp [-1.59, -1.27], better 34/250, Wilcoxon p=6.1e-33
+VI, no 24 h limit            cooling  31.81% ±0.69  urban  87.16% ±0.38  expired   0.0 m3 | vs greedy  11.7%, paired diff 4.21 pp [3.97, 4.45], better 244/250, Wilcoxon p=8.9e-42
+
+=== Saudi winter (Dec-Feb): mean levels {'cooling': 1.36, 'urban': 1.23, 'supply': 1.94}; VI 96 sweeps, 31 of 108 states differ from the nominal policy
+VI (season-solved)           cooling  13.86% ±0.34  urban  44.09% ±1.21  expired   0.0 m3 | vs greedy  36.7%, paired diff 8.03 pp [7.62, 8.44], better 250/250, Wilcoxon p=9.3e-43
+VI (nominal, not re-solved)  cooling  10.57% ±0.30  urban  52.32% ±1.24  expired   0.0 m3 | vs greedy  51.7%, paired diff 11.32 pp [10.86, 11.77], better 250/250, Wilcoxon p=9.3e-43
+Myopic (season)              cooling  16.61% ±0.45  urban  40.64% ±1.14  expired   0.0 m3 | vs greedy  24.1%, paired diff 5.27 pp [4.97, 5.57], better 249/250, Wilcoxon p=1.3e-42
+Greedy                       cooling  21.89% ±0.61  urban  34.79% ±0.95  expired   0.0 m3
+Fixed-reserve                cooling  17.80% ±0.50  urban  43.53% ±1.14  expired   0.0 m3 | vs greedy  18.6%, paired diff 4.08 pp [3.71, 4.45], better 237/250, Wilcoxon p=7.2e-41
+VI, no 24 h limit            cooling  13.86% ±0.34  urban  44.09% ±1.21  expired   0.0 m3 | vs greedy  36.7%, paired diff 8.03 pp [7.62, 8.44], better 250/250, Wilcoxon p=9.3e-43
