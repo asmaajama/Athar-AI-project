@@ -1,0 +1,15 @@
+PASS  V1 every batch gated (ATHAR VI)  gate calls 48014 = batches 48014
+PASS  V1 every batch gated (Myopic MDP)  gate calls 48014 = batches 48014
+PASS  V1 every batch gated (Greedy)  gate calls 48014 = batches 48014
+PASS  V1 every batch gated (Fixed-reserve)  gate calls 48014 = batches 48014
+PASS  V2 MDP supply = gate's cooling-eligible volume  max error 0.0e+00 m3
+PASS  V3 off-spec to cooling = 0, rejected to reuse = 0, gate errors = 0  (0, 0, 0)
+PASS  V4 cooling-grade balance  max error 6.8e-13 m3
+PASS  V4 urban-only balance  max error 2.8e-14 m3
+PASS  V4 total inflow = cooling-grade + urban-only + rejected  max error 2.7e-12 m3
+PASS  V5 cooling demand = delivered + unmet  max error 5.7e-13 m3
+PASS  V5 urban demand = delivered + unmet  max error 6.8e-13 m3
+PASS  V6 balance, urban-tank simulator  max error 6.8e-13 m3
+PASS  V6 balance, Saudi simulator (24 h limit)  max error 6.8e-13 m3
+
+ALL CHECKS PASSED
