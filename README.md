@@ -6,7 +6,7 @@ Section: 2
 
 ## Links
 
-- GitHub: [paste link]
+- GitHub: https://github.com/asmaajama/Athar-AI-project
 - Video (5 minutes maximum): [paste link]
 
 ## About the project
